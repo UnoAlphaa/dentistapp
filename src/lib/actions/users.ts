@@ -5,6 +5,7 @@ import { prisma } from "../prisma";
 
 export async function syncUser() {
     
+    if (!process.env.DATABASE_URL) return;
     try {
         const user = await currentUser()
         if(!user) return
