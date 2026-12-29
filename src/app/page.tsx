@@ -10,7 +10,10 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 const page = async() => {
-  const user = await currentUser()
+  // Demo mode: currentUser() throws without Clerk keys; show landing page.
+  const user = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+    ? await currentUser()
+    : null
 
   if(user) redirect("/dashboard")
   return (

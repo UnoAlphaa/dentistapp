@@ -1,4 +1,4 @@
-import { SignUpButton } from '@clerk/nextjs'
+import { MaybeSignUpButton } from '../auth/AuthButtons'
 import { ArrowRightIcon, ZapIcon } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
@@ -120,12 +120,12 @@ const HowItWorks = () => {
 
          {/* BOTTOM CTA */}
       <div className="text-center mt-16">
-        <SignUpButton mode="modal">
+        <MaybeSignUpButton>
           <Button size="lg">
             <ArrowRightIcon className="mr-2 size-5" />
             Get started now
           </Button>
-        </SignUpButton>
+        </MaybeSignUpButton>
       </div>
       </div>
 

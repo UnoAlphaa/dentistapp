@@ -1,4 +1,4 @@
-import { SignUpButton } from '@clerk/nextjs'
+import { MaybeSignUpButton } from '../auth/AuthButtons'
 import React from 'react'
 import { Button } from '../ui/button'
 import { CheckCircleIcon } from 'lucide-react'
@@ -51,11 +51,11 @@ const PricingSection = () => {
                   </div>
                   <p className="text-muted-foreground">Essential dental appointment booking</p>
                 </div>
-                <SignUpButton mode="modal">
+                <MaybeSignUpButton>
                   <Button className="w-full py-3 bg-linear-to-r from-muted to-muted/80 text-foreground rounded-xl font-semibold">
                     Get Started Free
                   </Button>
-                </SignUpButton>
+                </MaybeSignUpButton>
 
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">

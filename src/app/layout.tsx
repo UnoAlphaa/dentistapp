@@ -20,33 +20,45 @@ export const metadata: Metadata = {
   description: "Get Instant Advice with our AI assistant through voice calls.",
 };
 
+// Demo mode: ClerkProvider throws without a publishable key, which would
+// blank the whole site. Render without auth until keys are configured.
+const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <TanStackProvider>
-    <ClerkProvider
-      appearance={{
-          variables: {
-            colorPrimary: "#e78a53",
-            colorBackground: "#f3f4f6",
-            colorText: "#111827",
-            colorTextSecondary: "#6b7280",
-            colorInputBackground: "#f3f4f6",
-          },
-        }}
-    >
+  const body = (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased dark`}
       >
-        <UserSync />
+        {hasClerk ? <UserSync /> : null}
         {children}
       </body>
     </html>
-    </ClerkProvider>
+  );
+
+  return (
+    <TanStackProvider>
+      {hasClerk ? (
+        <ClerkProvider
+          appearance={{
+            variables: {
+              colorPrimary: "#e78a53",
+              colorBackground: "#f3f4f6",
+              colorText: "#111827",
+              colorTextSecondary: "#6b7280",
+              colorInputBackground: "#f3f4f6",
+            },
+          }}
+        >
+          {body}
+        </ClerkProvider>
+      ) : (
+        body
+      )}
     </TanStackProvider>
   );
 }

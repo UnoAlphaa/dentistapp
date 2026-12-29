@@ -1,5 +1,5 @@
 import { Button } from '../ui/button'
-import { SignInButton, SignOutButton, SignUpButton } from '@clerk/nextjs'
+import { MaybeSignInButton, MaybeSignUpButton } from '../auth/AuthButtons'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -26,13 +26,13 @@ const Header = () => {
         </div>
 
         <div className='flex items-center gap-2'>
-            <SignInButton mode='modal'>
+            <MaybeSignInButton>
               <Button variant={"ghost"} size={"sm"}>Login</Button>
-            </SignInButton>
+            </MaybeSignInButton>
 
-            <SignUpButton mode='modal'>
+            <MaybeSignUpButton>
               <Button size={"sm"}>signUp</Button>
-            </SignUpButton>
+            </MaybeSignUpButton>
         </div>
       </div>
     </nav>
