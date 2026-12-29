@@ -16,9 +16,9 @@ const AdminDashboardClient = () => {
     // calculate stats from real data
    const stats = {
     totalDoctors: doctors.length,
-    activeDoctors: doctors.filter((doc) => doc.isActive).length,
+    activeDoctors: doctors.filter((doc: (typeof doctors)[number]) => doc.isActive).length,
     totalAppointments: appointments.length,
-    completedAppointments: appointments.filter((app) => app.status === "COMPLETED").length,
+    completedAppointments: appointments.filter((app: (typeof appointments)[number]) => app.status === "COMPLETED").length,
    };
 
     if (doctorsLoading || appointmentsLoading) return <LoadingUI />;
