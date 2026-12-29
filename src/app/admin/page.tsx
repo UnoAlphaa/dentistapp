@@ -1,10 +1,12 @@
+export const dynamic = "force-dynamic";
+
 import { currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import React from 'react'
 import AdminDashboardClient from './AdminDashboardClient'
 
 const AdminPage = async() => {
-    const user = await currentUser()
+    const user = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? await currentUser() : null
 
     //if user is not logged in redirect to homePage
     if(!user) redirect("/")

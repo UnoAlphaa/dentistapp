@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Navbar from "@/components/Navbar";
 import { PricingTable } from "@clerk/nextjs";
 import { auth, currentUser } from "@clerk/nextjs/server"
@@ -5,7 +7,7 @@ import { CrownIcon } from "lucide-react";
 import { redirect } from "next/navigation";
 
 const ProPage = async () => {
-    const user = await currentUser();
+    const user = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? await currentUser() : null;
 
     if(!user) redirect('/');
 

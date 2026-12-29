@@ -1,12 +1,16 @@
+export const dynamic = "force-dynamic";
+
 import Navbar from "@/components/Navbar";
 import FeatureCards from "@/components/voice/FeatureCards";
 import ProPlanRequired from "@/components/voice/ProPlanRequired";
 import VapiWidget from "@/components/voice/VapiWidget";
 import { auth } from "@clerk/nextjs/server"
 import { MicIcon } from "lucide-react";
+import { redirect } from "next/navigation";
 
 
 const VoicePage = async () => {
+    if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) redirect("/");
     const {has} = await auth();
     const hasProPlan = has({plan : "ai_basic"}) || has({plan : "ai_pro"});
 
